@@ -23,6 +23,7 @@
 #include <mpi.h>
 #include <benchmark/benchmark.h>
 #include "eam_find_spline.cpp"
+#include "eam_packed_benchmark.cpp"
 
 // This reporter does nothing.
 // We can use it to disable output from all but the root process
