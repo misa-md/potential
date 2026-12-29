@@ -4,7 +4,7 @@ version: 2
 args:
 
 
-pkg: "git.hpcer.dev/HPCer/CrystalMD/potential"
+pkg: "github.com/supramd-dev/potential"
 target: pot
 
 dependencies:

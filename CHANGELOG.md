@@ -1,6 +1,123 @@
 <a name="unreleased"></a>
 ## [Unreleased]
 
+### Bench
+- **eam:** add packed EAM table micro-benchmarks
+
+### Build
+- **cmake:** update cmake file to pass "-std=c++11" flag to hipcc and "-rdc=true" to nvcc
+- **cmake:** add cmake script to build this lib
+- **cmake:** automatically check platform and set RDC flag for library/binary building
+- **cmake:** set `cmake_minimum_required` from 3.0 to 3.10
+- **cmake:** add cmake EXPORT installation for this lib
+- **cmake:** move cmake generated header to dir `${CMAKE_BINARY_DIR}/generated` in building stage
+- **cmake:** enable/disable device potential api inlining via cmake option
+- **eam:** compile the packed EAM evaluator with plain sqrt and FMA
+- **pkg:** bump googletest to v1.12.1 and potential to v0.4.0
+- **pkg:** migrate package source of `potential` to MISA-MD namespace
+- **pkg:** bump dependency `potential` to v0.2.0
+- **pkg:** bump dependency potential to v0.3.0
+- **pkg:** update urls of lib potential to use the gitHub paths
+
+### Chore
+- remove duplicate config.cmake including in CMakeLists.txt and useless header MACRO in .cpp
+- add .clang-format file
+
+### Docs
+- **build:** add requirements document and building document on NVIDIA GPU with nvcc
+- **changelog:** update changelog for v0.5.2
+- **changelog:** update changelog for v0.5.1
+- **changelog:** update changelog for v0.5.0
+- **changelog:** update changelog for v0.4.0
+- **changelog:** add git-chglog config and the generated CHANGELOG.md file
+- **readme:** update READMD.md: update code building document
+
+### Feat
+- add googletest environment with MPI support
+- initial commit with README, pkg.yaml and cmake files
+- **device-spline-init:** use compact memory layout to store potetnial splines and its indexes
+- **device-spline-init:** add non-null assert when coping potential data from host to device
+- **device-spline-init:** init data pointers of spline coefficients and metadata pointer on device
+- **device-spline-init:** copy splines coefficients of potential tables from cpu side to device side
+- **eam:** add cache-line packed EAM table evaluator
+- **eam:** support hip eam/fs potential calculation
+- **eam:** add C style apis for eam potential calculation and an example to call the c api
+- **eam-device:** add `__forceinline__` decorator to device side eam calcaulation apis
+- **eam-device:** add feature of eam clalculation on device side
+
+### Fix
+- **compile:** add include guard for generated file pot_building_config.h
+- **compile:** fix cmake config: `#define HIP_POT_COMPACT_MEM_LAYOUT` is always set
+- **compile:** fix the building error when device potential api inline is disabled
+- **compile:** fix compiling error of "cannot compile this non-scalar arg to printf yet" on ROCm
+- **compile:** fix building error of "multiple definition" when linking unit test binary
+- **compile:** fix building error of "identifier abort() is undefined in device code" in test code
+- **compile:** fix building error from assert under CUDA env
+- **compile:** add missing header "iostream" to file "hip_macros.h" to fix compiling error
+- **compile:** remove `__constant__` of global variables on nvidia platform
+- **compile:** fix unmet types when calling `fmin`. The func parameters should be double, not int
+- **device-spline-init:** set device pointer of potential splines via host array under compact mode
+- **eam-device:** replace function std::min/std::max, min/max with fmin/fmax in device code
+
+### Merge
+- Merge pull request [#4](https://github.com/supramd-dev/potential/issues/4) from misa-md/fix-nvcc-building-errors
+- Merge pull request [#15](https://github.com/supramd-dev/potential/issues/15) from misa-md/feature-eam-pot-c-apis
+- Merge pull request [#22](https://github.com/supramd-dev/potential/issues/22) from misa-md/develop
+- Merge pull request [#13](https://github.com/supramd-dev/potential/issues/13) from misa-md/feature-eam-fs-potential
+- Merge pull request [#20](https://github.com/supramd-dev/potential/issues/20) from misa-md/develop
+- Merge pull request [#5](https://github.com/supramd-dev/potential/issues/5) from misa-md/refactor-code-structure
+- Merge pull request [#18](https://github.com/supramd-dev/potential/issues/18) from misa-md/develop
+- Merge branch 'master' into feature-eam-calc
+- Merge pull request [#11](https://github.com/supramd-dev/potential/issues/11) from misa-md/develop
+- Merge pull request [#8](https://github.com/supramd-dev/potential/issues/8) from misa-md/develop
+- Merge pull request [#15](https://github.com/supramd-dev/potential/issues/15) from misa-md/develop for v0.4.0 release
+- Merge branch 'develop' into master
+- Merge branch 'feature-nvcc-support' into 'develop'
+- Merge pull request [#1](https://github.com/supramd-dev/potential/issues/1) from misa-md/feature-eam-calc
+- Merge pull request [#7](https://github.com/supramd-dev/potential/issues/7) from misa-md/fix-rocm-building-error
+- **cmake:** Merge pull request [#9](https://github.com/supramd-dev/potential/issues/9) from misa-md/feature-cmakedefine-improvement
+- **cmake:** Merge pull request [#17](https://github.com/supramd-dev/potential/issues/17) from misa-md/update-cmake-mini-version
+- **cmake:** Merge pull request [#19](https://github.com/supramd-dev/potential/issues/19) from misa-md/feature/build-project-with-rdc
+- **device-spline-init:** Merge pull request [#3](https://github.com/supramd-dev/potential/issues/3) from misa-md/feature-compact-memory-layout
+- **eam:** Merge pull request [#16](https://github.com/supramd-dev/potential/issues/16) from misa-md/refactor-eam-template-api
+- **eam:** Merge pull request [#18](https://github.com/supramd-dev/potential/issues/18) from misa-md/perf/eam-packed-tables
+- **eam:** Merge pull request [#19](https://github.com/supramd-dev/potential/issues/19) from misa-md/dev
+- **eam-device:** Merge pull request [#6](https://github.com/supramd-dev/potential/issues/6) from misa-md/feature-inline-device-api
+- **eam-device:** Merge pull request [#10](https://github.com/supramd-dev/potential/issues/10) from misa-md/optimize-force-calc-single-type
+- **eam-device:** Merge branch 'fix-hip-func-max-min' into branch master
+- **eam-device:** Merge pull request [#14](https://github.com/supramd-dev/potential/issues/14) from misa-md/feature-sequential-device-phi-index
+- **pkg:** Merge pull request [#17](https://github.com/supramd-dev/potential/issues/17) from misa-md/bump-potential-lib-v0.4.0
+- **pkg:** Merge pull request [#21](https://github.com/supramd-dev/potential/issues/21) from misa-md/build/lib-potential-gh-url
+
+### Perf
+- **eam-device:** make the index for table phi in eam potential sequential
+- **eam-device:** add template param `ALLOW_WARP_DIVERGENCE` for api `hipToForceAdaptive`
+- **eam-device:** add new api hipToForceSingleType for force calc when two atoms keep the same type
+
+### Refactor
+- rename hip_macro.h -> hip_pot_macros.h
+- rename hip_pot_device.h/.cc -> hip_pot_device_global_vars.h/.cc
+- move macro `__DEVICE_CONSTANT__` to file "hip_macros.h"
+- move assignment of global device potential variables to the same file as they are defined
+- **device-spline-init:** move potential table metadata copying to new function potCopyMetadata
+- **eam:** add template parameter `EAM_STYLE` to eam apis for selecting fs or alloy style
+- **eam-device:** refactor the index computation of phi table: move it to a device function
+- **eam-device:** move device spline functions to new file hip_pot_dev_eam_spline.hpp
+- **types:** rename type `_type_device_pot_element` to `_type_device_pot_table_item`
+
+### Style
+- correct typos in comments and source code
+
+### Test
+- fill data in potential tables randomly in eam potential test fixture
+- support calling hip functions and writing kernel functions in tests
+- **device-spline-init:** add test to check the data of spline coefficients of each table on device
+- **device-spline-init:** add test for cpu-device splines coefficients copying
+- **eam-device:** add unit tests for eam/fs deivce api: data copy, force and electron density calc
+- **eam-device:** add unit test for api `hipToForceAdaptive` and `hipToForceSingleType`
+- **eam-device:** correct failure tests in device eam calculation
+- **eam-device:** add tests of device side eam calculation: force, elec density, embed energy derivative
+
 
 <a name="v0.4.0"></a>
 ## [v0.4.0] - 2023-07-26
@@ -28,15 +145,15 @@
 - **parser:** fix incorrect element filtering in eam/fs parsing when element type filter is enabled
 
 ### Merge
-- Merge pull request [#14](https://github.com/MISA-MD/potential/issues/14) from misa-md/dev
-- Merge pull request [#11](https://github.com/MISA-MD/potential/issues/11) from misa-md/better-code-style-and-warning-fixing
-- **eam:** Merge pull request [#9](https://github.com/MISA-MD/potential/issues/9) from misa-md/test-eam-fs-potential-apis
-- **eam:** Merge pull request [#7](https://github.com/MISA-MD/potential/issues/7) from misa-md/feature-embed-energy-rhomax-api-redesign
-- **eam:** Merge pull request [#6](https://github.com/MISA-MD/potential/issues/6) from misa-md/test-eam-alloy-potential-apis
-- **parser:** Merge pull request [#13](https://github.com/MISA-MD/potential/issues/13) from misa-md/test-parser-api-setFilterEleTypes
-- **parser:** Merge pull request [#12](https://github.com/MISA-MD/potential/issues/12) from misa-md/feature-potential-parser-api-iostream
-- **parser:** Merge pull request [#8](https://github.com/MISA-MD/potential/issues/8) from misa-md/feature-parser-getHeader-member
-- **pkg:** Merge pull request [#10](https://github.com/MISA-MD/potential/issues/10) from misa-md/bump-dependency-libs
+- Merge pull request [#14](https://github.com/supramd-dev/potential/issues/14) from misa-md/dev
+- Merge pull request [#11](https://github.com/supramd-dev/potential/issues/11) from misa-md/better-code-style-and-warning-fixing
+- **eam:** Merge pull request [#9](https://github.com/supramd-dev/potential/issues/9) from misa-md/test-eam-fs-potential-apis
+- **eam:** Merge pull request [#7](https://github.com/supramd-dev/potential/issues/7) from misa-md/feature-embed-energy-rhomax-api-redesign
+- **eam:** Merge pull request [#6](https://github.com/supramd-dev/potential/issues/6) from misa-md/test-eam-alloy-potential-apis
+- **parser:** Merge pull request [#13](https://github.com/supramd-dev/potential/issues/13) from misa-md/test-parser-api-setFilterEleTypes
+- **parser:** Merge pull request [#12](https://github.com/supramd-dev/potential/issues/12) from misa-md/feature-potential-parser-api-iostream
+- **parser:** Merge pull request [#8](https://github.com/supramd-dev/potential/issues/8) from misa-md/feature-parser-getHeader-member
+- **pkg:** Merge pull request [#10](https://github.com/supramd-dev/potential/issues/10) from misa-md/bump-dependency-libs
 
 ### Style
 - code formatting and typo fixing
@@ -81,14 +198,14 @@ for class `SetflParser/FuncflParser` instantiation.
 - **pot-table:** fix index out of range in calculation caused by the incorrect size in table bcast
 
 ### Merge
-- Merge pull request [#5](https://github.com/MISA-MD/potential/issues/5) from misa-md/dev
-- Merge pull request [#3](https://github.com/MISA-MD/potential/issues/3) from misa-md/dev
+- Merge pull request [#5](https://github.com/supramd-dev/potential/issues/5) from misa-md/dev
+- Merge pull request [#3](https://github.com/supramd-dev/potential/issues/3) from misa-md/dev
 - Merge branch 'improve-code-comments-and-style' into dev
 - Merge branch 'fix-building-error-missing-header' into 'dev'
-- Merge pull request [#2](https://github.com/MISA-MD/potential/issues/2) from misa-md/feature-release-potential-table-memory
-- Merge pull request [#1](https://github.com/MISA-MD/potential/issues/1) from misa-md/feature-eam-fs-support
+- Merge pull request [#2](https://github.com/supramd-dev/potential/issues/2) from misa-md/feature-release-potential-table-memory
+- Merge pull request [#1](https://github.com/supramd-dev/potential/issues/1) from misa-md/feature-eam-fs-support
 - **eam:** Merge branch 'fix-embed-energy-exceed-table' into dev
-- **pot-loader:** Merge pull request [#4](https://github.com/MISA-MD/potential/issues/4) from misa-md/tests-potential-loader
+- **pot-loader:** Merge pull request [#4](https://github.com/supramd-dev/potential/issues/4) from misa-md/tests-potential-loader
 
 ### Refactor
 - **atom-type:** move test file `atom_type_lists_test.cpp` to directory `tests/unit/container`
@@ -244,9 +361,9 @@ spilt param df_sum to df_from and df_to.
 - **interpolation:** add tests for interpolation sync in class InterpolationLists.
 
 
-[Unreleased]: https://github.com/MISA-MD/potential/compare/v0.4.0...HEAD
-[v0.4.0]: https://github.com/MISA-MD/potential/compare/v0.3.0...v0.4.0
-[v0.3.0]: https://github.com/MISA-MD/potential/compare/v0.2.0...v0.3.0
-[v0.2.0]: https://github.com/MISA-MD/potential/compare/v0.1.0...v0.2.0
-[v0.1.0]: https://github.com/MISA-MD/potential/compare/v0.1.0-beta...v0.1.0
-[v0.1.0-beta]: https://github.com/MISA-MD/potential/compare/v0.1.0-alpha...v0.1.0-beta
+[Unreleased]: https://github.com/supramd-dev/potential/compare/v0.4.0...HEAD
+[v0.4.0]: https://github.com/supramd-dev/potential/compare/v0.3.0...v0.4.0
+[v0.3.0]: https://github.com/supramd-dev/potential/compare/v0.2.0...v0.3.0
+[v0.2.0]: https://github.com/supramd-dev/potential/compare/v0.1.0...v0.2.0
+[v0.1.0]: https://github.com/supramd-dev/potential/compare/v0.1.0-beta...v0.1.0
+[v0.1.0-beta]: https://github.com/supramd-dev/potential/compare/v0.1.0-alpha...v0.1.0-beta
