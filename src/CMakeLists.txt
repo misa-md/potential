@@ -19,6 +19,7 @@ set(HEADER_FILES
         parser/parser.h
         parser/setfl_parser.h
         pot_table_loader.h
+        eam_packed.h
         )
 
 set(SOURCE_FILES
@@ -33,6 +34,7 @@ set(SOURCE_FILES
         parser/parser.cpp
         parser/setfl_parser.cpp
         pot_table_loader.cpp
+        eam_packed.cpp
         )
 
 # set(MAIN_FILE main.cpp)
